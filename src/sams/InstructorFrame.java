@@ -199,6 +199,7 @@ public class InstructorFrame extends JFrame {
 
         if (instructor.recordGrade(fm, student, course, grade)) {
             setStatus("Recorded " + grade + " for " + student.getName() + " in " + course.getCourseCode() + ".");
+            gradeField.setText("");
             refreshStudents();
         } else {
             setStatus("Not recorded: the grade must be between 0 and 100, and the student must be registered in this course.");

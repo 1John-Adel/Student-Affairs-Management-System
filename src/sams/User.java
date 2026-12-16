@@ -38,8 +38,22 @@ public abstract class User implements Serializable {
     }
 
     public boolean hasPermission(String feature) {
-        return this.role != null && feature != null && this.role.equalsIgnoreCase(feature.trim());
+    if (this.role == null || feature == null) {
+        return false;
     }
+    String f = feature.trim().toLowerCase();
+    
+    switch (this.role.trim().toLowerCase()) {
+        case "admin":
+            return true;
+        case "instructor":
+            return f.equals("add_grades") || f.equals("view_courses");
+        case "student":
+            return f.equals("register_course") || f.equals("view_courses");
+        default:
+            return false;
+    }
+}
 
     //---------------------Getters & Setters---------------------//
     public String getId() {
